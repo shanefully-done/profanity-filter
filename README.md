@@ -1,4 +1,6 @@
-# profanity-ko-en
+# @boxxcat/profanity-filter
+
+> Workspace package in the BoxxCat monorepo (`packages/profanity-filter/`, consumed as `workspace:*`). Imported with its git history via `git subtree`; not a submodule and not published to a registry.
 
 Zero-dependency Korean+English profanity filter — check, detect, and censor text with Korean obfuscation handling.
 
@@ -9,28 +11,28 @@ Korean profanity filtering is harder than English because obfuscation is pervasi
 ## Install
 
 ```sh
-npm install profanity-ko-en
+npm install @boxxcat/profanity-filter
 ```
 
 ## Usage
 
 ```ts
-import { check, detect, censor } from "profanity-ko-en"
+import { check, detect, censor } from '@boxxcat/profanity-filter'
 
-check("씨발") // true
+check('씨발') // true
 
-detect("이 새끼야")
+detect('이 새끼야')
 // [{ match: "새끼", category: "general", index: 2 }]
 
-censor("이 새끼야") // "이 **야" (length-preserving)
+censor('이 새끼야') // "이 **야" (length-preserving)
 
-censor("damn sh1t", { mask: "🤐" }) // "damn 🤐🤐🤐🤐"
+censor('damn sh1t', { mask: '🤐' }) // "damn 🤐🤐🤐🤐"
 ```
 
 Filter specific categories:
 
 ```ts
-check("씨발", { categories: ["general", "sexual"] }) // true
+check('씨발', { categories: ['general', 'sexual'] }) // true
 ```
 
 ## API
@@ -65,16 +67,16 @@ censor(
 
 ### Categories
 
-| Category   | Origin                                        |
-| ---------- | --------------------------------------------- |
-| `general`  | korcen (Korean)                               |
-| `minor`    | korcen (Korean)                               |
-| `sexual`   | korcen (Korean)                               |
-| `belittle` | korcen (Korean)                               |
-| `race`     | korcen (Korean)                               |
-| `parent`   | korcen (Korean)                               |
-| `politics` | korcen (Korean)                               |
-| `special`  | korcen (Korean)                               |
+| Category   | Origin                                                        |
+| ---------- | ------------------------------------------------------------- |
+| `general`  | korcen (Korean)                                               |
+| `minor`    | korcen (Korean)                                               |
+| `sexual`   | korcen (Korean)                                               |
+| `belittle` | korcen (Korean)                                               |
+| `race`     | korcen (Korean)                                               |
+| `parent`   | korcen (Korean)                                               |
+| `politics` | korcen (Korean)                                               |
+| `special`  | korcen (Korean)                                               |
 | `english`  | LDNOOBW List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words |
 
 ## How it works
@@ -93,11 +95,11 @@ English words are matched at word boundaries after leet normalization (`sh1t`, `
 
 ## Data sources & licenses
 
-| Source  | License |
-| ------- | ------- |
-| [korcen](https://github.com/Tanat05/korcen) by Tanat05 | MIT |
+| Source                                                                                                | License                                                   |
+| ----------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| [korcen](https://github.com/Tanat05/korcen) by Tanat05                                                | MIT                                                       |
 | [LDNOOBW](https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words) `en` list | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| Our additions (normalization-closure variants, extra patterns, English leet map, engine) | MIT |
+| Our additions (normalization-closure variants, extra patterns, English leet map, engine)              | MIT                                                       |
 
 See [NOTICE](./NOTICE) for full attribution details.
 
